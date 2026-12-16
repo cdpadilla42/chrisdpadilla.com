@@ -12,6 +12,7 @@ bookshelf:
   - FellowshipOfTheRing
   - MickeyMouseTrappedOnTreasureIsland
   - PaintingAsAPastime2023
+  - HalLeonardClassicalGuitarMethod
   - HayaoMiyazaki
   - CartoonAnimationPrestonBlair
   - DonaldDuckTheOldCastleSecret
@@ -82,7 +83,11 @@ Thoughts on hobby making and painting from an enthusiastic hobbyist! Wonderful i
 
 **_Faber Elementary Methods_**. Just a superb elementary music method, I don't even care if it's written for 10 year olds! Engaging, perfectly paced, highly musical — I never feel overwhelmed and never feel bored. Each piece written by N Faber is such a treat. Combing all the supplementary books allows for a deep dive into each new topic. If you've never picked up an instrument and want to, my vote is piano and that you give these books a whirl.
 
-**_Hal Leonard Classical Guitar_**. As someone who's played campfire guitar for the last few years, this book was really challenging. The pacing is very accelerated, with each piece taking a few leaps. The music is beautiful, but I wouldn't recommend this as a primary course of study.
+**The Hal Leonard Classical Guitar Method** by Paul Henry
+
+The music is beautiful, but the pieces jump in difficulty. Even after a few years of playing campfire guitar, I found the pace challenging. I’d dip into it for pieces to play alongside the more gradual Parkening method.
+
+2026 edit: I've practiced s'more, up to speed on this now! Worth tackling as an intermediate player. Beautiful tunes and all built on open string positions.
 
 **_Christopher Parkening Classical Guitar Method_**. This, on the other hand, is excellent! Similar to Faber, pieces build on one another and there's ample time to reinforce finger coordination in the left and right hand with several pieces. And for being so simple, plenty of the early pieces are so pretty. I'm not familiar with Parkening's playing yet, but his personal notes and the page spread photos are a nice touch to bring a personality to the journey.
 
