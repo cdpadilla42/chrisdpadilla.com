@@ -14,6 +14,9 @@ import NextLink from '../../components/NextLink';
 
 export default function BookShelf({ books }) {
   const router = useRouter();
+  const sortedBooks = Object.values(books).sort((first, second) =>
+    (second.date ?? '').localeCompare(first.date ?? '')
+  );
 
   return (
     <Layout>
@@ -45,8 +48,8 @@ export default function BookShelf({ books }) {
           affiliate links. Sharing these is payment enough!
         </p>
         <section>
-          {Object.values(books).map((book) => (
-            <BookshelfItem book={book} />
+          {sortedBooks.map((book) => (
+            <BookshelfItem key={book.slug} book={book} />
           ))}
         </section>
       </Container>
