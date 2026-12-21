@@ -108,6 +108,19 @@ export default function AlbumPage({ album }) {
                   </Link>
                 </li>
               )}
+              {album.sourceCodeURL && (
+                <li>
+                  <Link href={album.sourceCodeURL}>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-test="musicExternalLink"
+                    >
+                      👾 See the Code
+                    </a>
+                  </Link>
+                </li>
+              )}
             </ul>
             <Markdown
               options={{
