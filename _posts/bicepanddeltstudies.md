@@ -3,6 +3,7 @@ title: Bicep & Delt Studies
 tags:
   - Art
   - Chris Learns to Draw
+  - Proko Anatomy
 date: '2026-10-03T17:14:38.322Z'
 artGridIgnore: true
 ---

@@ -3,6 +3,7 @@ title: Simplified Hand Structure Studies
 tags:
   - Art
   - Chris Learns to Draw
+  - Proko Anatomy
 date: '2026-11-05T10:31:01.322Z'
 artGridIgnore: true
 ---

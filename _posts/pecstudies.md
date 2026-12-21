@@ -3,6 +3,7 @@ title: Pec Study
 tags:
   - Art
   - Chris Learns to Draw
+  - Proko Anatomy
 date: '2026-08-11T20:15:33.322Z'
 artGridIgnore: true
 ---
