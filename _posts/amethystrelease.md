@@ -14,7 +14,7 @@ date: '2025-03-06T10:35:07.322Z'
 
 Getting lost in the atmosphere of Liquid Drum and Bass... 💎🌊
 
-[Experience the Interactive Short Story 🔮](/amethyst-zone).
+[Experience the Interactive Short Story 🔮](https://amethyst.chrisdpadilla.com/).
 
 Support the ablum on [🤘 Bandcamp](https://letsgochris.bandcamp.com/album/amethyst).
 
