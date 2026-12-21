@@ -4,8 +4,6 @@ import Link from 'next/link';
 import Layout from '../layout';
 
 const isInternalUrl = (url) => url.startsWith('/');
-const shouldOpenInNewTab = (url) =>
-  /^https?:\/\//.test(url) || url === '/amethyst-zone';
 
 export default function LinkTreePage({ linkTree }) {
   const renderIcon = (icon) => {
@@ -83,12 +81,6 @@ export default function LinkTreePage({ linkTree }) {
                           <a
                             className="link-tree-item"
                             data-highlight={link.highlight ? 'true' : 'false'}
-                            target={shouldOpenInNewTab(link.url) ? '_blank' : undefined}
-                            rel={
-                              shouldOpenInNewTab(link.url)
-                                ? 'noopener noreferrer'
-                                : undefined
-                            }
                           >
                             {content}
                           </a>
