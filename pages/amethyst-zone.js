@@ -40,7 +40,7 @@ const AmethystZone = () => {
         <meta property="og:url" content={`${BASE_URL}/amethyst-zone`} />
         <meta
           property="og:description"
-          content="An interactive short story set to Amethyst by Chris Padilla."
+          content="An interactive short story set to Amethyst by Chris Padilla. ⋆.˚ ₊ ⊹"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
