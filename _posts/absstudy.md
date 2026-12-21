@@ -3,6 +3,7 @@ title: Abs Study
 tags:
   - Art
   - Chris Learns to Draw
+  - Proko Anatomy
 date: '2026-09-02T09:58:52.322Z'
 artGridIgnore: true
 ---

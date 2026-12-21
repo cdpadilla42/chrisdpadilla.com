@@ -3,6 +3,7 @@ title: Torso Skeleton Study
 tags:
   - Art
   - Chris Learns to Draw
+  - Proko Anatomy
 date: '2026-07-25T20:45:51.322Z'
 artGridIgnore: true
 ---
