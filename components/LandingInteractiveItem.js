@@ -3,8 +3,6 @@ import Link from 'next/link';
 import React from 'react';
 
 const isOutboundUrl = (href) => /^https?:\/\//.test(href);
-const shouldOpenInNewTab = (href) =>
-  isOutboundUrl(href) || href === '/amethyst-zone';
 
 export default function LandingInteractiveItem({ title, href, image }) {
   const content = (
@@ -22,7 +20,7 @@ export default function LandingInteractiveItem({ title, href, image }) {
     </>
   );
 
-  if (shouldOpenInNewTab(href)) {
+  if (isOutboundUrl(href)) {
     return (
       <article className="interactive_tile">
         <Link href={href}>

@@ -83,13 +83,19 @@ const AlbumStory = ({
               classNames="fade"
               unmountOnExit
             >
-              <button
-                className="album-story-play"
-                onClick={onClick}
-                disabled={isPlaying.current}
-              >
-                play
-              </button>
+              <div className="album-story-play-prompt">
+                <button
+                  className="album-story-play"
+                  aria-describedby="album-story-audio-note"
+                  onClick={onClick}
+                  disabled={isPlaying.current}
+                >
+                  play
+                </button>
+                <p id="album-story-audio-note" className="album-story-audio-note">
+                  (Audio Included, Turn Sound On)
+                </p>
+              </div>
             </CSSTransition>
           </div>
         </div>

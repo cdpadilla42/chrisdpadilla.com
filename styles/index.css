@@ -697,11 +697,15 @@ figure.bookshelf_image_wrapper {
   }
 }
 
-.album-story-play {
+.album-story-play-prompt {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+}
+
+.album-story-play {
+  display: block;
   color: rgb(255, 255, 255);
   font-size: 4rem;
   border: none;
@@ -710,6 +714,21 @@ figure.bookshelf_image_wrapper {
 .album-story-play:hover {
   background-color: rgba(0, 0, 0, 0);
   color: rgba(0, 0, 0, 1);
+}
+
+.album-story-audio-note {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  color: #475a85;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .fade-enter {

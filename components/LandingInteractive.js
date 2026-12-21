@@ -1,4 +1,5 @@
 import React from 'react';
+import { AMETHYST_URL } from '../lib/constants';
 import LandingInteractiveItem from './LandingInteractiveItem';
 
 export const interactiveProjects = [
@@ -15,7 +16,7 @@ export const interactiveProjects = [
     description:
       'An interactive short story to accompany the liquid drum and bass album. Playable in browser.',
     image: 'https://padilla-media.s3.amazonaws.com/albums/covers/amethyst.jpg',
-    href: '/amethyst-zone',
+    href: AMETHYST_URL,
   },
   {
     title: 'AC: New Murder',
