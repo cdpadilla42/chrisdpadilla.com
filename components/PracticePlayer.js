@@ -40,8 +40,8 @@ export function PracticePlayerLoading() {
   );
 }
 
-export default function PracticePlayer({ clips, initialClip }) {
-  const [currentIndex, setCurrentIndex] = useState(initialClip);
+export default function PracticePlayer({ clips }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isStartingAudio, setIsStartingAudio] = useState(false);

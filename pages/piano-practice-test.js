@@ -22,7 +22,7 @@ export default function PianoPracticeTest() {
     return () => request.abort();
   }, []);
 
-  const { clips = [], initialClip, status } = practice ?? {};
+  const { clips = [], status } = practice ?? {};
 
   return (
     <main className={styles.page}>
@@ -31,7 +31,7 @@ export default function PianoPracticeTest() {
       </Head>
       <h1>Piano Practice</h1>
       {!practice && <PracticePlayerLoading />}
-      {clips.length > 0 && <PracticePlayer clips={clips} initialClip={initialClip} />}
+      {clips.length > 0 && <PracticePlayer clips={clips} />}
       {status === 'unconfigured' && <p role="status">Supabase is not configured for this preview.</p>}
       {status === 'unavailable' && <p role="status">Couldn’t refresh practice from Supabase.</p>}
       {status === 'ready' && !clips.length && <p role="status">No completed practice sessions are available.</p>}
