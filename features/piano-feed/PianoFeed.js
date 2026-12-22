@@ -6,7 +6,7 @@ import Layout from '../../components/layout';
 import PracticePlayer, { PracticePlayerLoading } from './PracticePlayer';
 import styles from './practice.module.css';
 
-export default function PianoFeed() {
+function PracticeFeed() {
   const [practice, setPractice] = useState(null);
 
   useEffect(() => {
@@ -28,17 +28,37 @@ export default function PianoFeed() {
   const { clips = [], status } = practice ?? {};
 
   return (
+    <>
+      {!practice && <PracticePlayerLoading />}
+      {clips.length > 0 && <PracticePlayer clips={clips} />}
+      {status === 'unconfigured' && <p role="status">Supabase is not configured for this preview.</p>}
+      {status === 'unavailable' && <p role="status">Couldn’t refresh practice from DB.</p>}
+      {status === 'ready' && !clips.length && <p role="status">No completed practice sessions are available.</p>}
+    </>
+  );
+}
+
+export default function PianoFeed({ embed }) {
+  if (embed) {
+    return (
+      <div className={styles.embed}>
+        <Head>
+          <title>Piano practice player | Chris Padilla</title>
+          <meta name="robots" content="noindex" />
+        </Head>
+        <PracticeFeed />
+      </div>
+    );
+  }
+
+  return (
     <Layout title="Piano Feed">
       <Head>
         <title>Piano Feed | Chris Padilla</title>
       </Head>
       <Header section="music" />
       <h2>Piano Feed</h2>
-      {!practice && <PracticePlayerLoading />}
-      {clips.length > 0 && <PracticePlayer clips={clips} />}
-      {status === 'unconfigured' && <p role="status">Supabase is not configured for this preview.</p>}
-      {status === 'unavailable' && <p role="status">Couldn’t refresh practice from DB.</p>}
-      {status === 'ready' && !clips.length && <p role="status">No completed practice sessions are available.</p>}
+      <PracticeFeed />
       <section className={styles.description} aria-labelledby="about-pianofeed">
         <h2 id="about-pianofeed">What is this?</h2>
         <p>
@@ -75,10 +95,10 @@ export default function PianoFeed() {
   );
 }
 
-export async function getServerSideProps({ res }) {
+export async function getServerSideProps({ query, res }) {
   if (!process.env.MIDI_SUPABASE_DATABASE_URL || !process.env.MIDI_SUPABASE_CA_CERT_BASE64) {
     return { notFound: true };
   }
   res.setHeader('Cache-Control', 'private, no-store');
-  return { props: {} };
+  return { props: { embed: query.embed === '1' } };
 }
