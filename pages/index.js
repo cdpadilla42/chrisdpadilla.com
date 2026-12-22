@@ -100,7 +100,7 @@ export default function Index({
             </Link>
           </div>
           <p>Collection of books read and enjoyed.</p>
-          <div className="heading_flex">
+          {/* <div className="heading_flex">
             <h2>Piano Heatmap</h2>
             <Link href="/pianoheatmap">
               <a>
@@ -108,7 +108,7 @@ export default function Index({
               </a>
             </Link>
           </div>
-          <p>A heatmap of the piano keys I’ve been playing lately.</p>
+          <p>A heatmap of the piano keys I’ve been playing lately.</p> */}
           <div className="heading_flex">
             <h2>Music Shelf</h2>
             <Link href="/musicshelf">
