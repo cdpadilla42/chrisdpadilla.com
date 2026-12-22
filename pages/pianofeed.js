@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import PracticePlayer, { PracticePlayerLoading } from '../components/PracticePlayer';
 import styles from '../styles/practice.module.css';
 
@@ -35,6 +36,34 @@ export default function PianoFeed() {
       {status === 'unconfigured' && <p role="status">Supabase is not configured for this preview.</p>}
       {status === 'unavailable' && <p role="status">Couldn’t refresh practice from Supabase.</p>}
       {status === 'ready' && !clips.length && <p role="status">No completed practice sessions are available.</p>}
+      <section className={styles.description} aria-labelledby="about-pianofeed">
+        <h2 id="about-pianofeed">What is this?</h2>
+        <p>
+          You&apos;re strolling down the hall when you hear, behind a closed
+          door, the tinkling of piano keys. &quot;Why, it&apos;s Chris
+          Padilla!&quot; you exclaim. You just so happen to be walking by while
+          he sat down to practice a new piece.
+        </p>
+        <p>
+          Fiction aside, this is a feed of my most recent practice sessions. I
+          have my Yamaha keyboard hooked up via USB to my computer. A script
+          runs in the background that listens for any inputs and uploads them to
+          a cloud database. This little widget then reads the latest practice
+          sessions and plays the MIDI data back. So it&apos;s like hearing me
+          down the hall and then bringing your ear up through the craft door to
+          listen in.
+        </p>
+        <p>
+          Worth saying: these are NOT performance recordings. Wrong notes
+          abound, sections are repeated ad nauseam, and I&apos;m probably
+          playing things really slow. It&apos;s practice, after all! This is
+          more of a look in from the open garage door, rather than a performance
+          on the stage. See my{' '}
+          <Link href="/music"><a>recordings</a></Link>{' '}
+          or <Link href="/blog/music"><a>blog</a></Link> for recordings in that
+          vein.
+        </p>
+      </section>
     </main>
   );
 }
