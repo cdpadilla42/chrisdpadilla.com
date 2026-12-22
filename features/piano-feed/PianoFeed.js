@@ -41,9 +41,9 @@ export default function PianoFeed({ embed, months, status }) {
       <section className={styles.description} aria-labelledby="about-pianofeed">
         <h2 id="about-pianofeed">What is this?</h2>
         <p>
-          It&apos;s a map of where my hands have been. Each key glows by how long
-          I held it down while practicing that month, compared with the key I
-          held the most.
+          It&apos;s a map of where my hands have been. Each key glows by how often
+          I played it while practicing that month, compared with the key I
+          played the most.
         </p>
         <p>
           I have my Yamaha keyboard hooked up via USB to my computer. A script

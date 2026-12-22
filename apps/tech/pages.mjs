@@ -127,7 +127,7 @@ export function pianoFeedPage(embedOrigin = BLOG_ORIGIN) {
         <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-feed">Piano Feed source code</a>
       </p>
       <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
-      <p>Piano Feed adds up how long each key was held per month inside the database, then sends the page only a shade from one to five for each key. No individual notes or sessions are published.</p>
+      <p>Piano Feed counts how often each key was played per month inside the database, then sends the page only a shade from one to five for each key. No individual notes or sessions are published.</p>
     </article>`,
   });
 }

@@ -17,12 +17,12 @@ export const KEYS = Array.from({ length: HIGHEST_KEY - LOWEST_KEY + 1 }, (_, ind
 
 export const WHITE_KEY_COUNT = whiteKeyCount;
 
-// Shades are relative to the month's most-held key. The square root keeps
+// Shades are relative to the month's most-played key. The square root keeps
 // lightly used keys visible next to a few heavily used ones.
-export function toLevels(heldByPitch) {
-  const longest = Math.max(0, ...heldByPitch.values());
+export function toLevels(pressesByPitch) {
+  const most = Math.max(0, ...pressesByPitch.values());
   return KEYS.map(({ index }) => {
-    const held = heldByPitch.get(LOWEST_KEY + index) ?? 0;
-    return held > 0 ? Math.ceil(Math.sqrt(held / longest) * LEVEL_COUNT) : 0;
+    const presses = pressesByPitch.get(LOWEST_KEY + index) ?? 0;
+    return presses > 0 ? Math.ceil(Math.sqrt(presses / most) * LEVEL_COUNT) : 0;
   });
 }

@@ -11,7 +11,7 @@ describe('piano heatmap', () => {
     expect(KEYS[87].name).toBe('C8');
   });
 
-  it('shades keys relative to the most-held key', () => {
+  it('shades keys relative to the most-played key', () => {
     const levels = toLevels(new Map([[60, 1000], [62, 250], [64, 1]]));
     expect([levels[39], levels[41], levels[43], levels[44]]).toEqual([5, 3, 1, 0]);
   });

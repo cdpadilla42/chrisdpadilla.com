@@ -15,25 +15,17 @@ const MONTHLY_KEYS_QUERY = `
       (extract(epoch from date_trunc('week', now() at time zone 'America/Chicago')
         at time zone 'America/Chicago') * 1000000000)::bigint as until_ns
   ), presses as (
-    select session_id, note, type, velocity, received_ns,
-      lead(received_ns) over (
-        partition by session_id, connection_id, channel, note order by id
-      ) as released_ns
-    from midi_feed.events, bounds
-    where type in ('note_on', 'note_off')
-      and received_ns >= from_ns and received_ns < until_ns
-  ), held as (
     select session_id, note,
-      to_char(to_timestamp(received_ns / 1e9) at time zone 'America/Chicago', 'YYYY-MM') as month,
-      -- A disconnected keyboard may leave a key without a release event.
-      least(greatest(coalesce(released_ns - received_ns, 250000000), 0), 30000000000) / 1e6 as held_ms
-    from presses
+      to_char(to_timestamp(received_ns / 1e9) at time zone 'America/Chicago', 'YYYY-MM') as month
+    from midi_feed.events, bounds
+    -- Some keyboards send a release as a note_on with no velocity.
     where type = 'note_on' and velocity > 0
+      and received_ns >= from_ns and received_ns < until_ns
   ), eligible as (
-    select month from held group by month having count(distinct session_id) >= 3
+    select month from presses group by month having count(distinct session_id) >= 3
   )
-  select month, note, sum(held_ms)::float8 as held_ms
-  from held join eligible using (month)
+  select month, note, count(*)::int as presses
+  from presses join eligible using (month)
   group by month, note
   order by month desc, note
 `;
@@ -68,12 +60,12 @@ function createPool() {
 }
 
 export function groupByMonth(rows) {
-  const heldByMonth = new Map();
-  for (const { month, note, held_ms: held } of rows) {
-    if (!heldByMonth.has(month)) heldByMonth.set(month, new Map());
-    heldByMonth.get(month).set(note, held);
+  const pressesByMonth = new Map();
+  for (const { month, note, presses } of rows) {
+    if (!pressesByMonth.has(month)) pressesByMonth.set(month, new Map());
+    pressesByMonth.get(month).set(note, presses);
   }
-  return Array.from(heldByMonth, ([month, held]) => ({ month, levels: toLevels(held) }));
+  return Array.from(pressesByMonth, ([month, presses]) => ({ month, levels: toLevels(presses) }));
 }
 
 async function loadMonthlyKeys() {
