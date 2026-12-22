@@ -9,6 +9,11 @@ module.exports = {
         destination: 'https://amethyst.chrisdpadilla.com/',
         permanent: true,
       },
+      {
+        source: '/pianofeed',
+        destination: '/pianoheatmap',
+        permanent: true,
+      },
     ];
   },
   webpack5: true,

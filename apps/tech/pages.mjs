@@ -1,23 +1,23 @@
 import { AMETHYST_URL, BIRD_BOX_URL, GITHUB_URL } from '../../lib/constants.js';
 import { BLOG_ORIGIN, TECH_ORIGIN, originalPostUrl, postPath } from './links.mjs';
 
-export const PIANO_FEED_SLUG = 'piano-feed';
+export const PIANO_HEATMAP_SLUG = 'piano-heatmap';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
 
-const pianoFeedProject = {
-  name: 'Piano Feed',
-  description: 'A playable feed of my recent piano practice, built from MIDI recordings.',
-  demo: `/${PIANO_FEED_SLUG}`,
+const pianoHeatmapProject = {
+  name: 'Piano Heatmap',
+  description: 'A 30-day heatmap of the piano keys I practice on, built from MIDI data.',
+  demo: `/${PIANO_HEATMAP_SLUG}`,
   source: `${GITHUB_URL}/midi-monitor`,
   sourceLabel: 'Piano Listener source code',
 };
 
 const projects = [
-  pianoFeedProject,
+  pianoHeatmapProject,
   {
     name: 'Bird Box',
     description: 'A React Native music game. Play tunes by ear to unlock full songs.',
@@ -109,26 +109,25 @@ export function homePage({ featuredPosts, recentPosts }) {
   });
 }
 
-export function pianoFeedPage(embedOrigin = BLOG_ORIGIN) {
-  const embedUrl = new URL('/pianofeed?embed=1', embedOrigin);
+export function pianoHeatmapPage(embedOrigin = BLOG_ORIGIN) {
+  const embedUrl = new URL('/pianoheatmap?embed=1', embedOrigin);
 
   return layout({
-    title: 'Piano Feed · Chris Padilla',
-    canonical: TECH_ORIGIN + pianoFeedProject.demo,
-    description: pianoFeedProject.description,
+    title: 'Piano Heatmap · Chris Padilla',
+    canonical: TECH_ORIGIN + pianoHeatmapProject.demo,
+    description: pianoHeatmapProject.description,
     body: `
     <article class="article">
       <header>
-        <h1>Piano Feed</h1>
+        <h1>Piano Heatmap</h1>
       </header>
-      <iframe class="piano-feed-player" src="${escape(embedUrl.href)}" title="Piano practice player" allow="autoplay"></iframe>
+      <iframe class="piano-heatmap-embed" src="${escape(embedUrl.href)}" title="Piano practice heatmap"></iframe>
       <p>
-        <a href="${pianoFeedProject.source}">${pianoFeedProject.sourceLabel}</a><br>
-        <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-feed">Piano Feed source code</a>
+        <a href="${pianoHeatmapProject.source}">${pianoHeatmapProject.sourceLabel}</a><br>
+        <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-heatmap">Piano Heatmap source code</a>
       </p>
       <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
-      <p>Piano Feed reads the three most recent completed sessions, shortens long pauses, and turns the notes into a scrolling piano roll with Web Audio playback.</p>
-      <p>Note that these are practice sessions and not performances. Wrong notes, repeated sections, and slow passages are to be expected!</p>
+      <p>Piano Heatmap counts how often each key was played over 30 days inside the database, then sends the page only a shade from one to five for each key. No individual notes or sessions are published.</p>
     </article>`,
   });
 }
