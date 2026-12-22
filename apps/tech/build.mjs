@@ -88,6 +88,7 @@ for (const [filename, html] of pages) {
   writeFileSync(join(outputDirectory, filename), html);
 }
 copyFileSync(new URL('./styles.css', import.meta.url), join(outputDirectory, 'styles.css'));
+copyFileSync(new URL('./favicon.svg', import.meta.url), join(outputDirectory, 'favicon.svg'));
 copyFileSync(
   require.resolve('highlight.js/styles/atom-one-dark.min.css'),
   join(outputDirectory, 'highlight.css'),
