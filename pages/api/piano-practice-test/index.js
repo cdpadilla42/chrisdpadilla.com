@@ -24,6 +24,5 @@ export default async function practiceSessions(req, res) {
     duration,
     startLabel: sessionStartFormat.format(startedAtMs),
   }));
-  const initialClip = clips.length ? Math.floor(Date.now() / 86400000) % clips.length : 0;
-  return res.json({ clips, initialClip, status });
+  return res.json({ clips, status });
 }
