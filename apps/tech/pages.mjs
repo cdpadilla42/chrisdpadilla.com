@@ -127,7 +127,7 @@ export function pianoHeatmapPage(embedOrigin = BLOG_ORIGIN) {
         <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-heatmap">Piano Heatmap source code</a>
       </p>
       <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
-      <p>Piano Heatmap counts how often each key was played over 30 days inside the database, then sends the page only a shade from one to five for each key. No individual notes or sessions are published.</p>
+      <p>Piano Heatmap counts how often each key was played over 30 days inside the database, then sends the page a shade from one to five for each key.</p>
     </article>`,
   });
 }
