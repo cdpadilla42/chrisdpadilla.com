@@ -12,6 +12,15 @@
   letter-spacing: -0.045em;
 }
 
+.description {
+  max-width: 68ch;
+  margin-top: 2rem;
+}
+
+.description h2 {
+  margin-top: 0;
+}
+
 .player {
   color: #e7e8de;
   background: #16242d;
