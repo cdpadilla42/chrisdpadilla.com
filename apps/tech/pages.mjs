@@ -76,7 +76,7 @@ function postList(posts) {
   </ul>`;
 }
 
-export function homePage(recentPosts) {
+export function homePage({ featuredPosts, recentPosts }) {
   return layout({
     title: 'Chris Padilla Dev',
     canonical: TECH_ORIGIN + '/',
@@ -96,6 +96,10 @@ export function homePage(recentPosts) {
           </div>
         </li>`).join('')}
       </ul>
+    </section>
+    <section>
+      <h2>Featured writing</h2>
+      ${postList(featuredPosts)}
     </section>
     <section>
       <h2>Recent writing</h2>

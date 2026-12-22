@@ -16,6 +16,13 @@ const postsDirectory = join(repoDirectory, '_posts');
 const outputDirectory = fileURLToPath(new URL('./dist/', import.meta.url));
 const require = createRequire(import.meta.url);
 const fields = ['slug', 'title', 'date', 'tags', 'hidden', 'content', 'coverImage'];
+const featuredPostSlugs = new Set([
+  'migratingssrtossginnext',
+  'testdeliverableoutcomes',
+  'reactabstraction',
+  'stepfunctionconcurrency',
+  'personatesting',
+]);
 
 function getTechPosts() {
   // A Git checkout can have local drafts alongside published Markdown.
@@ -69,9 +76,10 @@ function renderMarkdown(post, articlePaths) {
 }
 
 const posts = getTechPosts();
+const featuredPosts = posts.filter((post) => featuredPostSlugs.has(post.slug));
 const articlePaths = new Set(posts.map((post) => postPath(post.slug)));
 const pages = new Map([
-  ['index.html', homePage(posts.slice(0, 4))],
+  ['index.html', homePage({ featuredPosts, recentPosts: posts.slice(0, 4) })],
   ['writing.html', writingPage(posts)],
   [`${PIANO_FEED_SLUG}.html`, pianoFeedPage(process.env.PIANO_FEED_EMBED_ORIGIN)],
   ['404.html', notFoundPage()],
