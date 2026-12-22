@@ -69,7 +69,6 @@ export function homePage({ featuredPosts, recentPosts }) {
     description: 'Software projects and technical writing from Chris Padilla.',
     body: `
     <h1>Dev . Chris Padilla</h1>
-    <p class="intro">I’m a full-stack software engineer. I build web and mobile apps and write about what I learn along the way.</p>
     <section>
       <h2>Selected project</h2>
       <ul class="project-list">${projects.map((project) => `
