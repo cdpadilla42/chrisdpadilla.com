@@ -1,5 +1,5 @@
 export const BLOG_ORIGIN = 'https://www.chrisdpadilla.com';
-export const TECH_ORIGIN = 'https://tech.chrisdpadilla.com';
+export const TECH_ORIGIN = 'https://dev.chrisdpadilla.com';
 
 const blogHosts = new Set([
   'www.chrisdpadilla.com',
