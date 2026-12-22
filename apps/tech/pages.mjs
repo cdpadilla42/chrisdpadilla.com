@@ -1,4 +1,4 @@
-import { AMETHYST_URL, BIRD_BOX_URL, GITHUB_URL } from '../../lib/constants.js';
+import { GITHUB_URL } from '../../lib/constants.js';
 import { BLOG_ORIGIN, TECH_ORIGIN, originalPostUrl, postPath } from './links.mjs';
 
 export const PIANO_HEATMAP_SLUG = 'piano-heatmap';
@@ -16,21 +16,7 @@ const pianoHeatmapProject = {
   sourceLabel: 'Piano Listener source code',
 };
 
-const projects = [
-  pianoHeatmapProject,
-  {
-    name: 'Bird Box',
-    description: 'A React Native music game. Play tunes by ear to unlock full songs.',
-    demo: BIRD_BOX_URL,
-    source: `${GITHUB_URL}/bird-box`,
-  },
-  {
-    name: 'Amethyst',
-    description: 'A browser-based short story that pairs music with looping 3D visuals.',
-    demo: AMETHYST_URL,
-    source: `${GITHUB_URL}/amethyst`,
-  },
-];
+const projects = [pianoHeatmapProject];
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => entities[char]);
@@ -85,7 +71,7 @@ export function homePage({ featuredPosts, recentPosts }) {
     <h1>Dev . Chris Padilla</h1>
     <p class="intro">I’m a full-stack software engineer. I build web and mobile apps and write about what I learn along the way.</p>
     <section>
-      <h2>Selected projects</h2>
+      <h2>Selected project</h2>
       <ul class="project-list">${projects.map((project) => `
         <li>
           <h3>${project.name}</h3>
