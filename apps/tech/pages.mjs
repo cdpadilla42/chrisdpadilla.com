@@ -5,7 +5,6 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
-const siteTitle = 'Dev . Chris Padilla';
 
 const projects = [
   {
@@ -67,11 +66,11 @@ function postList(posts) {
 
 export function homePage(recentPosts) {
   return layout({
-    title: siteTitle,
+    title: 'Chris Padilla Dev',
     canonical: TECH_ORIGIN + '/',
     description: 'Software projects and technical writing from Chris Padilla.',
     body: `
-    <h1>${siteTitle}</h1>
+    <h1>Dev . Chris Padilla</h1>
     <p class="intro">I’m a full-stack software engineer. I build web and mobile apps and write about what I learn along the way.</p>
     <section>
       <h2>Selected projects</h2>
