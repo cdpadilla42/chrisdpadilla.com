@@ -1,12 +1,23 @@
 import { AMETHYST_URL, BIRD_BOX_URL, GITHUB_URL } from '../../lib/constants.js';
-import { TECH_ORIGIN, originalPostUrl, postPath } from './links.mjs';
+import { BLOG_ORIGIN, TECH_ORIGIN, originalPostUrl, postPath } from './links.mjs';
+
+export const PIANO_FEED_SLUG = 'piano-feed';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
 
+const pianoFeedProject = {
+  name: 'Piano Feed',
+  description: 'A playable feed of my recent piano practice, built from MIDI recordings.',
+  demo: `/${PIANO_FEED_SLUG}`,
+  source: `${GITHUB_URL}/midi-monitor`,
+  sourceLabel: 'Piano Listener source code',
+};
+
 const projects = [
+  pianoFeedProject,
   {
     name: 'Bird Box',
     description: 'A React Native music game. Play tunes by ear to unlock full songs.',
@@ -73,7 +84,7 @@ export function homePage(recentPosts) {
     body: `
     <h1>Dev . Chris Padilla</h1>
     <p class="intro">I’m a full-stack software engineer. I build web and mobile apps and write about what I learn along the way.</p>
-    <section>
+    <section id="projects">
       <h2>Selected projects</h2>
       <ul class="project-list">${projects.map((project) => `
         <li>
@@ -81,7 +92,7 @@ export function homePage(recentPosts) {
           <p>${project.description}</p>
           <div class="project-links">
             <a href="${project.demo}" aria-label="View Project — ${project.name}">View Project</a>
-            <a href="${project.source}" aria-label="${project.name} source code">Source code</a>
+            <a href="${project.source}" aria-label="${project.sourceLabel ?? `${project.name} source code`}">${project.sourceLabel ?? 'Source code'}</a>
           </div>
         </li>`).join('')}
       </ul>
@@ -91,6 +102,27 @@ export function homePage(recentPosts) {
       ${postList(recentPosts)}
       <a href="/writing">Browse all writing</a>
     </section>`,
+  });
+}
+
+export function pianoFeedPage() {
+  return layout({
+    title: 'Piano Feed · Chris Padilla',
+    canonical: TECH_ORIGIN + pianoFeedProject.demo,
+    description: pianoFeedProject.description,
+    body: `
+    <article class="article">
+      <header>
+        <a href="/#projects">All projects</a>
+        <h1>Piano Feed</h1>
+      </header>
+      <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
+      <p>Piano Feed reads the three most recent completed sessions, shortens long pauses, and turns the notes into a scrolling piano roll with Web Audio playback.</p>
+      <ul>
+        <li><a href="${BLOG_ORIGIN}/pianofeed">Listen to Piano Feed</a></li>
+        <li><a href="${pianoFeedProject.source}">${pianoFeedProject.sourceLabel}</a></li>
+      </ul>
+    </article>`,
   });
 }
 
