@@ -41,16 +41,13 @@ export default function PianoHeatmap({ embed, heatmap, status }) {
       <section className={styles.description} aria-labelledby="about-pianoheatmap">
         <h2 id="about-pianoheatmap">What is this?</h2>
         <p>
-          It&apos;s a map of where my hands have been. Each key glows by how often
-          I played it over 30 days of practice, compared with the key I played
-          the most.
+          A map of where my hands have been. Each key glows by how often I played it over 30 days of practice, compared with the key I played the most.
         </p>
         <p>
           I have my Yamaha keyboard hooked up via USB to my computer. A script
           runs in the background that listens for any inputs and uploads them to
-          a cloud database. This page only gets those shades, updated weekly,
-          so you can see which keys I&apos;ve been living in, but not
-          what I played or how it went.
+          a cloud database. This page gets those shades, updated weekly,
+          so you can see which keys I&apos;ve been hammering away on!
         </p>
         <p>
           If you&apos;d like to hear me play, see my{' '}
