@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import Header from '../components/header';
+import Layout from '../components/layout';
 import PracticePlayer, { PracticePlayerLoading } from '../components/PracticePlayer';
 import styles from '../styles/practice.module.css';
 
@@ -26,11 +28,12 @@ export default function PianoFeed() {
   const { clips = [], status } = practice ?? {};
 
   return (
-    <main className={styles.page}>
+    <Layout title="Piano Feed">
       <Head>
         <title>Piano Feed | Chris Padilla</title>
       </Head>
-      <h1>Piano Practice</h1>
+      <Header section="music" />
+      <h2>Piano Practice</h2>
       {!practice && <PracticePlayerLoading />}
       {clips.length > 0 && <PracticePlayer clips={clips} />}
       {status === 'unconfigured' && <p role="status">Supabase is not configured for this preview.</p>}
@@ -64,7 +67,7 @@ export default function PianoFeed() {
           vein.
         </p>
       </section>
-    </main>
+    </Layout>
   );
 }
 
