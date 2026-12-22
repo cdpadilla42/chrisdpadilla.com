@@ -8,6 +8,38 @@ function formatTime(milliseconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+function RollStatus({ loading, children }) {
+  return (
+    <div className={`${styles.roll} ${styles.rollPlaceholder}`}>
+      <div className={styles.rollStatus} role="status">
+        {loading && <span className={styles.spinner} aria-hidden="true" />}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function PracticePlayerLoading() {
+  return (
+    <section className={styles.player} aria-label="Piano practice player">
+      <div className={styles.track} aria-hidden="true">
+        <span className={styles.placeholderDate} />
+      </div>
+      <RollStatus loading>Loading practice sessions…</RollStatus>
+      <div className={styles.controls} aria-hidden="true">
+        <div className={styles.transport}>
+          <button className={styles.play} type="button" disabled>Play</button>
+          <button type="button" disabled>Next session <span>→</span></button>
+        </div>
+        <div className={styles.timeline}>
+          <span className={styles.placeholderScrubber} />
+          <span className={styles.time}>0:00 / --:--</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PracticePlayer({ clips, initialClip }) {
   const [currentIndex, setCurrentIndex] = useState(initialClip);
   const [currentTime, setCurrentTime] = useState(0);
@@ -151,9 +183,11 @@ export default function PracticePlayer({ clips, initialClip }) {
   }
 
   const sessionFailedToLoad = failedSessionId === id;
-  const isLoading = isStartingAudio || (!session && !sessionFailedToLoad);
+  const sessionStatus = sessionFailedToLoad
+    ? 'Couldn’t load this session. Reload the page to try again.'
+    : 'Loading session…';
   let playButtonLabel = isPlaying ? 'Pause' : 'Play';
-  if (isLoading) playButtonLabel = 'Loading…';
+  if (isStartingAudio) playButtonLabel = 'Starting…';
 
   return (
     <section className={styles.player} aria-label="Piano practice player">
@@ -161,14 +195,16 @@ export default function PracticePlayer({ clips, initialClip }) {
       {session ? (
         <PianoRoll session={session} currentTime={currentTime} />
       ) : (
-        <div className={styles.roll} />
+        <RollStatus loading={!sessionFailedToLoad}>
+          {sessionStatus}
+        </RollStatus>
       )}
       <div className={styles.controls}>
         <div className={styles.transport}>
           <button
             className={styles.play}
             type="button"
-            disabled={isLoading || !session}
+            disabled={isStartingAudio || !session}
             onClick={isPlaying ? handlePause : handlePlay}
           >
             {playButtonLabel}
@@ -196,9 +232,6 @@ export default function PracticePlayer({ clips, initialClip }) {
           </span>
         </div>
       </div>
-      {sessionFailedToLoad && (
-        <p className={styles.status} role="status">Couldn’t load this session. Reload the page to try again.</p>
-      )}
       {audioUnavailable && (
         <p className={styles.status} role="status">Piano audio is unavailable. You can still scrub the roll.</p>
       )}
