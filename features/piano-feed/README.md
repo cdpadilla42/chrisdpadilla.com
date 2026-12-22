@@ -1,12 +1,15 @@
 # Piano Feed
 
-[Piano Feed](https://www.chrisdpadilla.com/pianofeed) plays my three most recent completed piano practice sessions. [Piano Listener](https://github.com/cdpadilla42/midi-monitor) captures MIDI from my Yamaha keyboard over USB and syncs it to Supabase. The site reads those events, shortens long pauses, and turns the notes into a playable piano roll. The browser synthesizes the sound with Web Audio.
+[Piano Feed](https://www.chrisdpadilla.com/pianofeed) is a monthly heatmap of the piano keys I practice on. [Piano Listener](https://github.com/cdpadilla42/midi-monitor) captures MIDI from my Yamaha keyboard over USB and syncs it to Supabase. The site shades each key by how long it was held that month, relative to the most-held key.
+
+## What is published
+
+Only a shade from zero to five per key, per month. Notes are added up inside the database. Totals stop at the start of the current week, and a month appears once it has at least three sessions, so an update is unlikely to reveal a single sitting.
 
 ## Source files
 
-- [`PianoFeed.js`](PianoFeed.js), [`PracticePlayer.js`](PracticePlayer.js), [`PianoRoll.js`](PianoRoll.js), and [`practice.module.css`](practice.module.css) make up the page, player, and canvas visualization.
-- [`practiceAudio.js`](practiceAudio.js) synthesizes the notes and schedules playback.
-- [`api/`](api/) serves the recent session list and loads each session’s notes on demand.
-- [`server/`](server/) reads completed sessions from Supabase and converts MIDI events into note timelines, including sustain pedal timing.
+- [`PianoFeed.js`](PianoFeed.js), [`KeyboardHeatmap.js`](KeyboardHeatmap.js), and [`pianoFeed.module.css`](pianoFeed.module.css) make up the page and keyboard.
+- [`keyboard.js`](keyboard.js) lays out the 88 keys and turns held time into shades.
+- [`server/`](server/) queries the monthly totals and supplies the page’s props.
 
-Next.js mounts the feature at `/pianofeed` and `/api/pianofeed` through the [page](../../pages/pianofeed.js) and [API route files](../../pages/api/pianofeed/).
+Next.js mounts the feature at `/pianofeed` through the [page file](../../pages/pianofeed.js).

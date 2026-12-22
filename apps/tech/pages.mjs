@@ -10,7 +10,7 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 
 const pianoFeedProject = {
   name: 'Piano Feed',
-  description: 'A playable feed of my recent piano practice, built from MIDI recordings.',
+  description: 'A monthly heatmap of the piano keys I practice on, built from MIDI data.',
   demo: `/${PIANO_FEED_SLUG}`,
   source: `${GITHUB_URL}/midi-monitor`,
   sourceLabel: 'Piano Listener source code',
@@ -121,14 +121,13 @@ export function pianoFeedPage(embedOrigin = BLOG_ORIGIN) {
       <header>
         <h1>Piano Feed</h1>
       </header>
-      <iframe class="piano-feed-player" src="${escape(embedUrl.href)}" title="Piano practice player" allow="autoplay"></iframe>
+      <iframe class="piano-feed-embed" src="${escape(embedUrl.href)}" title="Piano practice heatmap"></iframe>
       <p>
         <a href="${pianoFeedProject.source}">${pianoFeedProject.sourceLabel}</a><br>
         <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-feed">Piano Feed source code</a>
       </p>
       <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
-      <p>Piano Feed reads the three most recent completed sessions, shortens long pauses, and turns the notes into a scrolling piano roll with Web Audio playback.</p>
-      <p>Note that these are practice sessions and not performances. Wrong notes, repeated sections, and slow passages are to be expected!</p>
+      <p>Piano Feed adds up how long each key was held per month inside the database, then sends the page only a shade from one to five for each key. No individual notes or sessions are published.</p>
     </article>`,
   });
 }

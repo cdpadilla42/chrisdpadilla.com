@@ -1,1 +1,2 @@
-export { default, getServerSideProps } from '../features/piano-feed/PianoFeed';
+export { default } from '../features/piano-feed/PianoFeed';
+export { getServerSideProps } from '../features/piano-feed/server/getServerSideProps';

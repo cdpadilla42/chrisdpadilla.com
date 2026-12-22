@@ -108,7 +108,7 @@ export default function Index({
               </a>
             </Link>
           </div>
-          <p>MIDI feed of my latest piano practice sessions.</p>
+          <p>A heatmap of the piano keys I’ve been playing each month.</p>
           <div className="heading_flex">
             <h2>Music Shelf</h2>
             <Link href="/musicshelf">
