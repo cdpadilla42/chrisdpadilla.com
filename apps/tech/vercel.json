@@ -4,5 +4,8 @@
   "installCommand": "npm --prefix ../.. ci --omit=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/piano-feed", "destination": "/piano-heatmap", "permanent": true }
+  ]
 }

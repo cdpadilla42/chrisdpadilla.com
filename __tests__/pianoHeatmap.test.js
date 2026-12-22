@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import KeyboardHeatmap from '../features/piano-feed/KeyboardHeatmap';
-import { KEYS, WHITE_KEY_COUNT, toLevels } from '../features/piano-feed/keyboard';
+import KeyboardHeatmap from '../features/piano-heatmap/KeyboardHeatmap';
+import { KEYS, WHITE_KEY_COUNT, toLevels } from '../features/piano-heatmap/keyboard';
 
 describe('piano heatmap', () => {
   it('lays out a standard 88-key piano', () => {

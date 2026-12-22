@@ -101,8 +101,8 @@ export default function Index({
           </div>
           <p>Collection of books read and enjoyed.</p>
           <div className="heading_flex">
-            <h2>Piano Feed</h2>
-            <Link href="/pianofeed">
+            <h2>Piano Heatmap</h2>
+            <Link href="/pianoheatmap">
               <a>
                 <h2>Visit</h2>
               </a>

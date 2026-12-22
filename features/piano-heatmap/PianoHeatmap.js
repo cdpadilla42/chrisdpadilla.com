@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Header from '../../components/header';
 import Layout from '../../components/layout';
 import KeyboardHeatmap, { Legend } from './KeyboardHeatmap';
-import styles from './pianoFeed.module.css';
+import styles from './pianoHeatmap.module.css';
 
 function RecentHeatmap({ heatmap, status }) {
   if (status === 'unavailable') return <p role="status">Couldn’t load the heatmap. Try again in a minute.</p>;
@@ -17,7 +17,7 @@ function RecentHeatmap({ heatmap, status }) {
   );
 }
 
-export default function PianoFeed({ embed, heatmap, status }) {
+export default function PianoHeatmap({ embed, heatmap, status }) {
   if (embed) {
     return (
       <div className={styles.embed}>
@@ -31,15 +31,15 @@ export default function PianoFeed({ embed, heatmap, status }) {
   }
 
   return (
-    <Layout title="Piano Feed">
+    <Layout title="Piano Heatmap">
       <Head>
-        <title>Piano Feed | Chris Padilla</title>
+        <title>Piano Heatmap | Chris Padilla</title>
       </Head>
       <Header section="music" />
-      <h2>Piano Feed</h2>
+      <h2>Piano Heatmap</h2>
       <RecentHeatmap heatmap={heatmap} status={status} />
-      <section className={styles.description} aria-labelledby="about-pianofeed">
-        <h2 id="about-pianofeed">What is this?</h2>
+      <section className={styles.description} aria-labelledby="about-pianoheatmap">
+        <h2 id="about-pianoheatmap">What is this?</h2>
         <p>
           It&apos;s a map of where my hands have been. Each key glows by how often
           I played it over 30 days of practice, compared with the key I played
@@ -58,7 +58,7 @@ export default function PianoFeed({ embed, heatmap, status }) {
           or <Link href="/blog/music"><a>blog</a></Link>.
         </p>
         <p>
-          <a href="https://github.com/cdpadilla42/chrisdpadilla.com/tree/main/features/piano-feed">
+          <a href="https://github.com/cdpadilla42/chrisdpadilla.com/tree/main/features/piano-heatmap">
             View Source code
           </a>
         </p>

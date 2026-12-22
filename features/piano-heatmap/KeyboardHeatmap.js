@@ -1,5 +1,5 @@
 import { KEYS, LEVEL_COUNT, WHITE_KEY_COUNT } from './keyboard';
-import styles from './pianoFeed.module.css';
+import styles from './pianoHeatmap.module.css';
 
 const KEY_WIDTH = 10;
 const WIDTH = WHITE_KEY_COUNT * KEY_WIDTH;
