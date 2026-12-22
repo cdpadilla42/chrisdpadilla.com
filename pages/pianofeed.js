@@ -10,7 +10,7 @@ export default function PianoFeed() {
     const request = new AbortController();
     async function loadPractice() {
       try {
-        const response = await fetch('/api/piano-feed', { signal: request.signal });
+        const response = await fetch('/api/pianofeed', { signal: request.signal });
         if (!response.ok) throw new Error('Unable to load practice sessions');
         const data = await response.json();
         if (!request.signal.aborted) setPractice(data);
