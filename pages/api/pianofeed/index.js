@@ -11,7 +11,9 @@ const sessionStartFormat = new Intl.DateTimeFormat('en-US', {
 });
 
 export default async function practiceSessions(req, res) {
-  if (process.env.NODE_ENV !== 'development') return res.status(404).end();
+  if (!process.env.MIDI_SUPABASE_DATABASE_URL || !process.env.MIDI_SUPABASE_CA_CERT_BASE64) {
+    return res.status(404).end();
+  }
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).end();
