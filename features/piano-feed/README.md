@@ -1,6 +1,6 @@
 # Piano Feed
 
-[Piano Feed](https://www.chrisdpadilla.com/pianofeed) plays my three most recent completed piano practice sessions. A separate script captures MIDI from my Yamaha keyboard over USB and uploads it to Supabase. The site reads those events, shortens long pauses, and turns the notes into a playable piano roll. The browser synthesizes the sound with Web Audio.
+[Piano Feed](https://www.chrisdpadilla.com/pianofeed) plays my three most recent completed piano practice sessions. [Piano Listener](https://github.com/cdpadilla42/midi-monitor) captures MIDI from my Yamaha keyboard over USB and syncs it to Supabase. The site reads those events, shortens long pauses, and turns the notes into a playable piano roll. The browser synthesizes the sound with Web Audio.
 
 ## Source files
 
