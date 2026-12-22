@@ -33,6 +33,7 @@ function layout({ title, canonical, description, body }) {
   <title>${escape(title)}</title>
   ${description ? `<meta name="description" content="${escape(description)}">` : ''}
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/highlight.css">
 </head>
