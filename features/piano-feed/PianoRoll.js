@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import styles from '../styles/practice.module.css';
+import styles from './practice.module.css';
 
 const SECONDS_VISIBLE = 10;
 const BLACK_KEYS = [1, 3, 6, 8, 10];
