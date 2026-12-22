@@ -84,7 +84,7 @@ export function homePage(recentPosts) {
     body: `
     <h1>Dev . Chris Padilla</h1>
     <p class="intro">I’m a full-stack software engineer. I build web and mobile apps and write about what I learn along the way.</p>
-    <section id="projects">
+    <section>
       <h2>Selected projects</h2>
       <ul class="project-list">${projects.map((project) => `
         <li>
@@ -92,7 +92,7 @@ export function homePage(recentPosts) {
           <p>${project.description}</p>
           <div class="project-links">
             <a href="${project.demo}" aria-label="View Project — ${project.name}">View Project</a>
-            <a href="${project.source}" aria-label="${project.sourceLabel ?? `${project.name} source code`}">${project.sourceLabel ?? 'Source code'}</a>
+            <a href="${project.source}" aria-label="${project.sourceLabel ?? `${project.name} source code`}">Source Code</a>
           </div>
         </li>`).join('')}
       </ul>
@@ -105,7 +105,9 @@ export function homePage(recentPosts) {
   });
 }
 
-export function pianoFeedPage() {
+export function pianoFeedPage(embedOrigin = BLOG_ORIGIN) {
+  const embedUrl = new URL('/pianofeed?embed=1', embedOrigin);
+
   return layout({
     title: 'Piano Feed · Chris Padilla',
     canonical: TECH_ORIGIN + pianoFeedProject.demo,
@@ -113,15 +115,16 @@ export function pianoFeedPage() {
     body: `
     <article class="article">
       <header>
-        <a href="/#projects">All projects</a>
         <h1>Piano Feed</h1>
       </header>
+      <iframe class="piano-feed-player" src="${escape(embedUrl.href)}" title="Piano practice player" allow="autoplay"></iframe>
+      <p>
+        <a href="${pianoFeedProject.source}">${pianoFeedProject.sourceLabel}</a><br>
+        <a href="${GITHUB_URL}/chrisdpadilla.com/tree/main/features/piano-feed">Piano Feed source code</a>
+      </p>
       <p>Piano Listener is a macOS command-line tool that records MIDI from my Yamaha keyboard. It saves events to SQLite and syncs them to Supabase.</p>
       <p>Piano Feed reads the three most recent completed sessions, shortens long pauses, and turns the notes into a scrolling piano roll with Web Audio playback.</p>
-      <ul>
-        <li><a href="${BLOG_ORIGIN}/pianofeed">Listen to Piano Feed</a></li>
-        <li><a href="${pianoFeedProject.source}">${pianoFeedProject.sourceLabel}</a></li>
-      </ul>
+      <p>Note that these are practice sessions and not performances. Wrong notes, repeated sections, and slow passages are to be expected!</p>
     </article>`,
   });
 }

@@ -73,7 +73,7 @@ const articlePaths = new Set(posts.map((post) => postPath(post.slug)));
 const pages = new Map([
   ['index.html', homePage(posts.slice(0, 4))],
   ['writing.html', writingPage(posts)],
-  [`${PIANO_FEED_SLUG}.html`, pianoFeedPage()],
+  [`${PIANO_FEED_SLUG}.html`, pianoFeedPage(process.env.PIANO_FEED_EMBED_ORIGIN)],
   ['404.html', notFoundPage()],
 ]);
 
