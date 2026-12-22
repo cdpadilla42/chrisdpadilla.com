@@ -57,3 +57,4 @@ _cache/bookshelfLinks.json
 .vscode/
 .gitignore/
 .superpowers/
+.env*
