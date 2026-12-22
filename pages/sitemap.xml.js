@@ -47,7 +47,8 @@ function SiteMap() {
 
 export async function getServerSideProps({ res }) {
   // We make an API call to gather the URLs for our site
-  const pages = getAllPages();
+  // Piano Feed is only available in local development.
+  const pages = getAllPages().filter((slug) => slug !== 'piano-feed');
   const posts = getAllPosts(['slug']);
   const albums = getAlbums();
   const dynamicSlugs = [...albums, ...posts].map(

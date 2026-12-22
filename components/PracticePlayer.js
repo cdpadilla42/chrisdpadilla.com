@@ -66,7 +66,7 @@ export default function PracticePlayer({ clips }) {
     const request = new AbortController();
     async function loadSession() {
       try {
-        const response = await fetch(`/api/piano-practice-test/${id}`, {
+        const response = await fetch(`/api/piano-feed/${id}`, {
           signal: request.signal,
         });
         if (!response.ok) throw new Error('Unable to load practice');
