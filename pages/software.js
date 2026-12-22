@@ -44,10 +44,10 @@ export default function Projects({ softwareProjects }) {
           Most of my posts are tutorials and dev journals from my personal
           projects.
         </p>
-        <p>
+        {/* <p>
           Want to get in touch? Find out how you can{' '}
           <Link href="/contact">contact me</Link>.
-        </p>
+        </p> */}
         <ProjectGrid softwareProjects={softwareProjects} />
       </Container>
     </Layout>

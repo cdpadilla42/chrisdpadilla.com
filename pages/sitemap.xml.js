@@ -48,7 +48,10 @@ function SiteMap() {
 export async function getServerSideProps({ res }) {
   // We make an API call to gather the URLs for our site
   // Piano Heatmap's public page is on dev.chrisdpadilla.com.
-  const pages = getAllPages().filter((slug) => slug !== 'pianoheatmap');
+  // The contact page is disabled.
+  const pages = getAllPages().filter(
+    (slug) => !['pianoheatmap', 'contact'].includes(slug)
+  );
   const posts = getAllPosts(['slug']);
   const albums = getAlbums();
   const dynamicSlugs = [...albums, ...posts].map(

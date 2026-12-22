@@ -3,7 +3,6 @@ import Container from '../components/container';
 import Layout from '../components/layout';
 import Head from 'next/head';
 import Header from '../components/header';
-import Link from 'next/link';
 import { useRouter } from 'next/router'
 
 export default function Subscribe() {
@@ -71,9 +70,7 @@ export default function Subscribe() {
 
           <button type="submit" disabled={submitting}>{submitting ? 'Submitting...' : 'Update my Subscription'}</button>
           {error && (
-            <p>Oops! Something went wrong... try refreshing. If all else fails,  <Link href={`/contact`}>
-            <a>reach out to me directly.</a>
-          </Link>.</p>
+            <p>Oops! Something went wrong... try refreshing. If all else fails, try again later.</p>
           )}
 				</form>
       </Container>

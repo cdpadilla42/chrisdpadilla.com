@@ -8,7 +8,6 @@ import PostHeader from '../components/post-header';
 import PostBody from '../components/post-body';
 import Link from 'next/link';
 import { primaryTags } from '../lib/minorBlogTags';
-import { EMAIL } from '../lib/constants';
 import BacklinksSection from '../components/backlinksSection'
 import BookshelfSection from './bookshelfSection';
 
