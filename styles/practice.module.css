@@ -36,6 +36,65 @@
   border-block: 1px solid #344b56;
 }
 
+.rollPlaceholder {
+  display: grid;
+  place-items: center;
+  background-image:
+    repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 4.5rem),
+    repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 8px);
+}
+
+.rollStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 22rem;
+  margin: 0 1rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #344b56;
+  border-radius: 0.4rem;
+  background: #16242d;
+  color: #d1dfdf;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.spinner {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #416070;
+  border-top-color: #78dec8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
+
+.placeholderDate,
+.placeholderScrubber {
+  border-radius: 1rem;
+  background: #344b56;
+}
+
+.placeholderDate {
+  display: inline-block;
+  width: 9rem;
+  height: 0.75rem;
+  vertical-align: middle;
+}
+
+.placeholderScrubber {
+  flex: 1;
+  height: 0.35rem;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -67,7 +126,7 @@
   cursor: pointer;
 }
 
-.transport button:hover {
+.transport button:not(:disabled):hover {
   background: #304c56;
 }
 
@@ -78,12 +137,13 @@
   color: #172630;
 }
 
-.controls .play:hover {
+.controls .play:not(:disabled):hover {
   background: #ffd497;
 }
 
 .transport button:disabled {
-  cursor: wait;
+  cursor: default;
+  opacity: 0.65;
 }
 
 .controls :focus-visible {
@@ -97,6 +157,7 @@
   align-items: center;
   gap: 0.65rem;
   min-width: 0;
+  min-height: 36px;
 }
 
 .timeline input {
