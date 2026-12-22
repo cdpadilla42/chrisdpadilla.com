@@ -16,13 +16,13 @@ describe('piano heatmap', () => {
     expect([levels[39], levels[41], levels[43], levels[44]]).toEqual([5, 3, 1, 0]);
   });
 
-  it('handles a month with no notes', () => {
+  it('handles no notes', () => {
     expect(toLevels(new Map()).every((level) => level === 0)).toBe(true);
   });
 
-  it('names the month and its most-played keys', () => {
-    render(<KeyboardHeatmap month="2026-12" levels={toLevels(new Map([[60, 1000], [62, 10]]))} />);
-    expect(screen.getByText('December 2026')).toBeInTheDocument();
+  it('names the period and its most-played keys', () => {
+    render(<KeyboardHeatmap lastDay="2026-12-20" levels={toLevels(new Map([[60, 1000], [62, 10]]))} />);
+    expect(screen.getByText('30 days through December 20')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Most played: C4\./ })).toBeInTheDocument();
     expect(screen.getByText('D4: rarely')).toBeInTheDocument();
   });

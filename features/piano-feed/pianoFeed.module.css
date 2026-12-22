@@ -19,11 +19,11 @@
   min-height: 100vh;
 }
 
-.month {
+.figure {
   margin: 0 0 1.5rem;
 }
 
-.month h3 {
+.figure h3 {
   margin: 0 0 0.6rem;
   color: inherit;
   font-size: 1rem;

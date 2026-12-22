@@ -17,7 +17,7 @@ export const KEYS = Array.from({ length: HIGHEST_KEY - LOWEST_KEY + 1 }, (_, ind
 
 export const WHITE_KEY_COUNT = whiteKeyCount;
 
-// Shades are relative to the month's most-played key. The square root keeps
+// Shades are relative to the most-played key. The square root keeps
 // lightly used keys visible next to a few heavily used ones.
 export function toLevels(pressesByPitch) {
   const most = Math.max(0, ...pressesByPitch.values());

@@ -11,10 +11,10 @@ const LEVEL_NAMES = ['not played', 'rarely', 'a little', 'sometimes', 'often', '
 const DRAWING_ORDER = [...KEYS.filter((key) => !key.isBlack), ...KEYS.filter((key) => key.isBlack)];
 const OCTAVES = KEYS.filter(({ name }) => /^C\d$/.test(name));
 
-function monthLabel(month) {
-  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-US', {
+function formatDay(day) {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', {
     month: 'long',
-    year: 'numeric',
+    day: 'numeric',
     timeZone: 'UTC',
   });
 }
@@ -44,19 +44,19 @@ export function Legend() {
   );
 }
 
-export default function KeyboardHeatmap({ month, levels }) {
-  const label = monthLabel(month);
+export default function KeyboardHeatmap({ lastDay, levels }) {
+  const label = `30 days through ${formatDay(lastDay)}`;
   const favorites = KEYS.filter(({ index }) => levels[index] === LEVEL_COUNT).map(({ name }) => name);
 
   return (
-    <figure className={styles.month}>
+    <figure className={styles.figure}>
       <h3>{label}</h3>
       <svg
         className={styles.keyboard}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Piano keys played in ${label}. Most played: ${favorites.join(', ')}.`}
+        aria-label={`Piano keys played in the ${label}. Most played: ${favorites.join(', ')}.`}
       >
         {DRAWING_ORDER.map((key) => <Key key={key.name} {...key} level={levels[key.index]} />)}
       </svg>
