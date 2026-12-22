@@ -30,4 +30,4 @@ Even further still — it's better to ignore the hype of 10X productivity that's
 
 ---
 
-[^1] Steve Yegge, developer of Gas Town, returns to warn of this exact thing in [The AI Vampire](https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163).
+[^1]: Steve Yegge, developer of Gas Town, returns to warn of this exact thing in [The AI Vampire](https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163).
