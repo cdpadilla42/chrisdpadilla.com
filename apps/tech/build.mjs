@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { highlightCode } from '../../lib/highlight.js';
 import { getPostBySlug, getPostSlugs } from '../../lib/markdownAccess.js';
 import { originalPostUrl, postPath, resolvePostLink } from './links.mjs';
-import { articlePage, homePage, notFoundPage, writingPage } from './pages.mjs';
+import { PIANO_FEED_SLUG, articlePage, homePage, notFoundPage, pianoFeedPage, writingPage } from './pages.mjs';
 
 const repoDirectory = fileURLToPath(new URL('../../', import.meta.url));
 const postsDirectory = join(repoDirectory, '_posts');
@@ -73,6 +73,7 @@ const articlePaths = new Set(posts.map((post) => postPath(post.slug)));
 const pages = new Map([
   ['index.html', homePage(posts.slice(0, 4))],
   ['writing.html', writingPage(posts)],
+  [`${PIANO_FEED_SLUG}.html`, pianoFeedPage(process.env.PIANO_FEED_EMBED_ORIGIN)],
   ['404.html', notFoundPage()],
 ]);
 
