@@ -3,14 +3,14 @@ import Head from 'next/head';
 import PracticePlayer, { PracticePlayerLoading } from '../components/PracticePlayer';
 import styles from '../styles/practice.module.css';
 
-export default function PianoPracticeTest() {
+export default function PianoFeed() {
   const [practice, setPractice] = useState(null);
 
   useEffect(() => {
     const request = new AbortController();
     async function loadPractice() {
       try {
-        const response = await fetch('/api/piano-practice-test', { signal: request.signal });
+        const response = await fetch('/api/piano-feed', { signal: request.signal });
         if (!response.ok) throw new Error('Unable to load practice sessions');
         const data = await response.json();
         if (!request.signal.aborted) setPractice(data);
@@ -27,7 +27,7 @@ export default function PianoPracticeTest() {
   return (
     <main className={styles.page}>
       <Head>
-        <title>Piano Practice | Local Preview</title>
+        <title>Piano Feed | Chris Padilla</title>
       </Head>
       <h1>Piano Practice</h1>
       {!practice && <PracticePlayerLoading />}
