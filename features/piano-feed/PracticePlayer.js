@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PianoRoll from './PianoRoll';
-import { startPracticeAudio } from '../lib/practiceAudio';
-import styles from '../styles/practice.module.css';
+import { startPracticeAudio } from './practiceAudio';
+import styles from './practice.module.css';
 
 function formatTime(milliseconds) {
   const seconds = Math.floor(milliseconds / 1000);
